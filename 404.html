@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Invitation Kokott</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <!--
+    Page de secours des liens d'invitation — https://{hôte}/invite/{token}.
+
+    GitHub Pages ne sait pas router /invite/{token} : aucune page n'existe à
+    ce chemin, il sert donc ce 404.html, qui lit le jeton dans l'adresse.
+
+    On n'arrive ici que si Android n'a pas ouvert Kokott lui-même : app
+    absente, ou hôte pas (encore) vérifié par assetlinks.json. Le bouton
+    relance l'app par le schéma privé kokott://, qu'elle déclare toujours.
+
+    Couleurs et polices : tokens « Organic » (app/lib/core/theme/tokens.dart).
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #F5EAD8;
+      --surface: #F9F4ED;
+      --text: #201E1D;
+      --text-muted: #5B544A;
+      --accent-500: #C67139;
+      --accent-700: #8C491A;
+      --hairline: rgba(32, 30, 29, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: Figtree, system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+    }
+    main { width: 100%; max-width: 420px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: Caprasimo, Georgia, serif;
+      color: var(--accent-700);
+      font-size: 19px;
+      margin: 0 0 28px;
+    }
+    .brand img {
+      display: block;
+      border-radius: 12px;
+    }
+    h1 {
+      font-family: Caprasimo, Georgia, serif;
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1.1;
+      margin: 0 0 10px;
+    }
+    p {
+      font-size: 15.5px;
+      line-height: 1.35;
+      color: var(--text-muted);
+      margin: 0 0 26px;
+    }
+    .button {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent-500);
+      color: var(--background);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 15px 20px;
+      border-radius: 999px;
+    }
+    .note {
+      margin-top: 22px;
+      padding: 16px 17px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      font-size: 14.5px;
+      line-height: 1.35;
+      color: var(--text-muted);
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand"><img src="/assets/logo.png" width="48" height="48" alt="">Kokott</p>
+
+    <section id="invite" hidden>
+      <h1>On t'invite à rejoindre un foyer</h1>
+      <p>Vous planifierez les repas de la semaine ensemble, sur Kokott.</p>
+      <a id="open" class="button" href="#">Ouvrir dans Kokott</a>
+      <div class="note">
+        Rien ne se passe ? Ouvre ce lien sur le téléphone où Kokott est
+        installé. Pas encore l'application : demande-la à la personne qui
+        t'a envoyé ce lien.
+      </div>
+    </section>
+
+    <section id="other">
+      <h1>Cette page n'existe pas</h1>
+      <p>Kokott, c'est le planning des repas de la maison. Si on t'a envoyé un
+        lien d'invitation, ouvre-le tel quel, sans le modifier.</p>
+    </section>
+  </main>
+
+  <script>
+    // /invite/{token}, et rien d'autre : le jeton est un uuid. Le valider
+    // ici évite de construire un lien kokott:// avec n'importe quoi.
+    var match = location.pathname.match(
+      /^\/invite\/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\/?$/
+    );
+    if (match) {
+      document.getElementById('open').href = 'kokott://invite/' + match[1];
+      document.getElementById('invite').hidden = false;
+      document.getElementById('other').hidden = true;
+    }
+  </script>
+</body>
+</html>
